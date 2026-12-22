@@ -1,13 +1,14 @@
+// Numéro de la boutique : modifiez-le ici (les liens WhatsApp suivent)
+const WHATSAPP = "2250585213369";
 const SUPABASE_URL = "https://kjaasrcxllgiralljfxb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4CC3ZJ-YNnTqHYPjwZKiDA_8SWZ9FKi";
-const WHATSAPP = "2250585213369";
 
 const $ = id => document.getElementById(id);
-let articles = [];
-let categorie = "Tous";
-let choisi = null;
+let articles = [], categorie = "Tous", choisi = null;
 
 const prixTexte = a => a.price === null ? "Prix sur demande" : a.price.toLocaleString("fr-FR") + " FCFA";
+const lienWa = texte => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
+const commande = (a, taille = "") => lienWa(`Bonjour, je souhaite commander : ${a.name}${taille ? ", taille " + taille : ""}.\nPrix : ${prixTexte(a)}.\nEst-il disponible ? Merci de me préciser les tailles et la livraison.`);
 
 function creer(balise, texte, classe) {
   const el = document.createElement(balise);
@@ -16,67 +17,91 @@ function creer(balise, texte, classe) {
   return el;
 }
 
-function afficher() {
-  const mot = $("recherche").value.trim().toLowerCase();
-  const liste = articles.filter(a => (categorie === "Tous" || a.category === categorie) && a.name.toLowerCase().includes(mot));
-  $("grille").replaceChildren();
-  $("message").textContent = liste.length ? "" : "Aucun article trouvé.";
-  for (const a of liste) {
-    const carte = creer("button", "", "carte");
-    if (a.image_url) {
-      const img = creer("img");
-      img.src = a.image_url;
-      img.alt = a.name;
-      img.loading = "lazy";
-      carte.append(img);
-    } else {
-      carte.append(creer("span", "Photo à venir", "sans-photo"));
-    }
-    carte.append(creer("span", a.name), creer("strong", prixTexte(a)));
-    carte.onclick = () => ouvrir(a);
-    $("grille").append(carte);
-  }
+function image(a) {
+  const img = creer("img");
+  img.src = a.image_url;
+  img.alt = a.name;
+  img.loading = "lazy";
+  return img;
 }
 
-function lienCommande() {
-  const taille = $("fiche-taille").value;
-  const texte = `Bonjour, je veux commander : ${choisi.name}${taille ? ", taille " + taille : ""} (${prixTexte(choisi)})`;
-  $("fiche-commande").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
+function carte(a) {
+  const c = creer("article", "", "carte");
+  const photo = creer("div", "", "photo");
+  photo.append(a.image_url ? image(a) : creer("span", "Photo à venir"));
+  const corps = creer("div", "", "corps");
+  const details = creer("button", "Voir les détails");
+  details.onclick = () => ouvrir(a);
+  const lien = creer("a", "Commander sur WhatsApp", "bouton");
+  lien.href = commande(a);
+  lien.target = "_blank";
+  lien.rel = "noopener";
+  corps.append(creer("small", a.category), creer("h3", a.name), creer("strong", prixTexte(a)), details, lien);
+  c.append(photo, corps);
+  return c;
+}
+
+function afficher() {
+  const net = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const mot = net($("recherche").value.trim());
+  const liste = articles.filter(a => (categorie === "Tous" || a.category === categorie) && net(a.name).includes(mot));
+  $("grille").replaceChildren(...liste.map(carte));
+  $("message").textContent = liste.length ? "" : "Aucun article trouvé pour le moment.";
+}
+
+function filtrer(cat) {
+  categorie = cat;
+  document.querySelectorAll("#filtres button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+  afficher();
 }
 
 function ouvrir(a) {
   choisi = a;
   $("fiche-nom").textContent = a.name;
-  $("fiche-prix").textContent = prixTexte(a);
+  $("fiche-info").textContent = `${a.category} · ${prixTexte(a)}`;
   $("fiche-image").hidden = !a.image_url;
-  $("fiche-image").src = a.image_url || "";
-  $("fiche-image").alt = a.name;
+  if (a.image_url) { $("fiche-image").src = a.image_url; $("fiche-image").alt = a.name; }
   const tailles = (a.sizes || "").split(",").map(t => t.trim()).filter(Boolean);
   $("fiche-taille").replaceChildren(...tailles.map(t => new Option(t, t)));
   $("bloc-taille").hidden = !tailles.length;
-  lienCommande();
+  $("fiche-commande").href = commande(a, $("fiche-taille").value);
   $("fiche").showModal();
 }
 
-$("fiche-taille").onchange = lienCommande;
-$("fermer").onclick = () => $("fiche").close();
-$("recherche").oninput = afficher;
-$("filtres").onclick = e => {
-  const bouton = e.target.closest("button");
-  if (!bouton) return;
-  categorie = bouton.dataset.cat;
-  document.querySelectorAll("#filtres button").forEach(b => b.setAttribute("aria-pressed", b === bouton));
-  afficher();
+function menu(ouvert) {
+  $("nav").classList.toggle("ouvert", ouvert);
+  $("menu").setAttribute("aria-expanded", ouvert);
+}
+
+$("menu").onclick = () => menu(!$("nav").classList.contains("ouvert"));
+$("nav").onclick = e => {
+  const lien = e.target.closest("a");
+  if (!lien) return;
+  menu(false);
+  filtrer(lien.dataset.aller || "Tous");
 };
+$("filtres").onclick = e => { const b = e.target.closest("button"); if (b) filtrer(b.dataset.cat); };
+$("recherche").oninput = afficher;
+$("fermer").onclick = () => $("fiche").close();
+$("fiche-taille").onchange = () => $("fiche-commande").href = commande(choisi, $("fiche-taille").value);
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = lienWa("Bonjour Fashion Store Boutique, je souhaite des informations sur vos articles.");
+  a.target = "_blank";
+  a.rel = "noopener";
+});
 
 async function charger() {
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/products?select=*&available=is.true&order=created_at.desc`, {
-      headers: { apikey: SUPABASE_KEY }
-    });
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/products?select=*&available=is.true&order=created_at.desc`, { headers: { apikey: SUPABASE_KEY } });
     if (!r.ok) throw new Error(r.status);
     articles = await r.json();
     afficher();
+    const recents = articles.filter(a => a.image_url);
+    if (recents.length) {
+      $("vitrine").replaceChildren(image(recents[0]));
+      $("recents").replaceChildren(...recents.slice(0, 4).map(carte));
+      $("nouveautes").hidden = false;
+    }
   } catch (e) {
     console.error(e);
     $("message").textContent = "Impossible de charger les articles. Actualisez la page.";

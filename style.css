@@ -71,3 +71,9 @@ button:active,.bouton:active{transform:scale(.95)}
 .piste{display:flex;width:max-content;animation:defiler 25s linear infinite}
 .piste span{white-space:nowrap;padding-right:2rem}
 @keyframes defiler{to{transform:translateX(-50%)}}
+#favoris{background:none;border:0;color:var(--or);font-size:1.4rem;padding:2px 4px}
+#badge{display:inline-block;min-width:20px;border-radius:10px;background:var(--or);color:var(--marine);font:600 .75rem/20px Jost,sans-serif;vertical-align:middle}
+.photo{position:relative}
+.photo .coeur{position:absolute;top:8px;right:8px;z-index:1;width:38px;height:38px;margin:0;padding:0;border:0;border-radius:50%;background:#fff;color:#a3122a;font-size:1.3rem}
+#liste-favoris div{border-bottom:1px solid var(--ligne);padding:10px 0;display:grid;gap:6px}
+#mes-favoris form button,#liste-favoris button{font:inherit;padding:8px;margin-top:8px}

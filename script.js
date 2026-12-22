@@ -32,7 +32,7 @@ function carte(a) {
   const corps = creer("div", "", "corps");
   const details = creer("button", "Voir les détails");
   details.onclick = () => ouvrir(a);
-  const lien = creer("a", "Commander sur WhatsApp", "bouton");
+  const lien = creer("a", "COMMANDER", "bouton");
   lien.href = commande(a);
   lien.target = "_blank";
   lien.rel = "noopener";

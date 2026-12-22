@@ -67,3 +67,7 @@ button,.bouton{position:relative;overflow:hidden;cursor:pointer;transition:trans
 button:active,.bouton:active{transform:scale(.95)}
 .onde{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.35;pointer-events:none;animation:onde .5s ease-out forwards}
 @keyframes onde{to{transform:scale(14);opacity:0}}
+.defile{overflow:hidden;background:var(--noir);color:var(--or);padding:8px 0;font-weight:300;letter-spacing:.05em}
+.piste{display:flex;width:max-content;animation:defiler 25s linear infinite}
+.piste span{white-space:nowrap;padding-right:2rem}
+@keyframes defiler{to{transform:translateX(-50%)}}

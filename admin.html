@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administration, Fashion Store Boutique</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    form { display: grid; gap: 10px; margin-bottom: 24px; }
+    input, select, button { font: inherit; padding: 10px; width: 100%; }
+    li { background: #fff; padding: 10px; margin-bottom: 8px; list-style: none; }
+    ul { padding: 0; }
+    li button { width: auto; margin: 6px 6px 0 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Administration</h1>
+    <p id="info" role="status"></p>
+
+    <form id="connexion">
+      <input name="email" type="email" placeholder="E-mail" required>
+      <input name="password" type="password" placeholder="Mot de passe" required>
+      <button class="bouton">Se connecter</button>
+    </form>
+
+    <section id="espace" hidden>
+      <form id="ajout">
+        <input name="name" placeholder="Nom de l'article" required>
+        <select name="category"><option>Costumes</option><option>Accessoires</option></select>
+        <input name="price" type="number" min="0" placeholder="Prix en FCFA">
+        <input name="sizes" placeholder="Tailles (ex : 48, 50, 52)">
+        <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <button class="bouton">Ajouter l'article</button>
+      </form>
+      <ul id="liste"></ul>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>

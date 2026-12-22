@@ -101,3 +101,12 @@ button:active,.bouton:active{transform:scale(.95)}
 .photo .coeur,dialog,#filtres button[aria-pressed=false]{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 dialog{background:rgba(255,255,255,.85);border-radius:22px}
 @media(max-width:759px){#nav{background:rgba(14,26,51,.97)}}
+#btn-panier{background:none;border:0;color:var(--or);white-space:nowrap;padding:2px}
+#nb-panier{display:inline-block;min-width:20px;border-radius:10px;background:var(--or);color:var(--marine);font:600 .75rem/20px Jost,sans-serif}
+.barre{gap:8px;padding-inline:10px}
+.barre .marque{font-size:.95rem}
+.ajout,#panier form button,.ligne button,.ligne select{border:1px solid var(--marine);border-radius:999px;background:transparent;color:var(--marine);font:inherit;padding:7px 12px}
+.ligne{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--ligne);padding:10px 0}
+.ligne strong{width:100%}
+#valider,#panier form button{width:100%;margin-top:8px}
+@media(min-width:760px){.barre .marque{font-size:1.6rem}}

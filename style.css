@@ -1,0 +1,31 @@
+:root { --marine:#101a30; --laiton:#b08d4f; --fond:#fff; --gris:#eef0f3; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Jost, system-ui, sans-serif; color: var(--marine); background: var(--fond); line-height: 1.6; }
+h1, h2, .marque { font-family: "Libre Caslon Display", Georgia, serif; font-weight: 400; line-height: 1.2; }
+a { color: inherit; }
+.barre { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #fff; border-bottom: 1px solid var(--gris); }
+.marque { font-size: 1.25rem; text-decoration: none; }
+.accueil { background: var(--marine); color: #fff; padding: 72px 20px; text-align: center; }
+.accueil h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); max-width: 16ch; margin: auto; }
+.accueil p { margin: 16px 0 24px; }
+.bouton { display: inline-block; background: var(--laiton); color: var(--marine); border: 0; padding: 12px 22px; font: 600 1rem Jost, sans-serif; text-align: center; text-decoration: none; }
+main, .bloc { max-width: 1000px; margin: auto; padding: 40px 16px; }
+h2 { font-size: 1.8rem; margin-bottom: 16px; }
+#recherche { width: 100%; padding: 12px; font: inherit; border: 1px solid #b9bfcb; margin-bottom: 12px; }
+#filtres { display: flex; gap: 20px; margin-bottom: 20px; }
+#filtres button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 0; font: inherit; color: inherit; }
+#filtres button[aria-pressed="true"] { border-color: var(--laiton); font-weight: 600; }
+#grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 12px; }
+.carte { background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.carte img, .sans-photo { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: grid; place-items: center; background: var(--gris); margin-bottom: 8px; }
+.carte span, .carte strong { display: block; }
+.bloc li { margin-bottom: 8px; }
+footer { background: var(--marine); color: #fff; padding: 32px 16px; text-align: center; }
+dialog { margin: auto; width: min(94vw, 420px); max-height: 92vh; border: 0; padding: 16px; color: var(--marine); }
+dialog::backdrop { background: #101a30cc; }
+dialog img { width: 100%; max-height: 50vh; object-fit: contain; margin: 10px 0; }
+dialog label { display: block; margin: 8px 0; }
+dialog select, #fermer { font: inherit; padding: 8px; }
+dialog .bouton { width: 100%; margin-top: 10px; }
+[hidden] { display: none !important; }

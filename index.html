@@ -77,6 +77,16 @@
   <label id="bloc-taille">Taille <select id="fiche-taille"></select></label>
   <a id="fiche-commande" class="bouton" target="_blank" rel="noopener">Commander sur WhatsApp</a>
 </dialog>
+  <dialog id="client" aria-labelledby="client-titre">
+  <h2 id="client-titre">Vos coordonnées</h2>
+  <form id="client-form">
+    <input name="nom" placeholder="Votre nom" autocomplete="name" required>
+    <input name="tel" type="tel" placeholder="Numéro (appel ou message)" autocomplete="tel" pattern="[0-9+ ]{8,20}" required>
+    <input name="lieu" placeholder="Ville ou quartier" required>
+    <button class="bouton">Continuer sur WhatsApp</button>
+    <button type="button" id="client-annuler">Annuler</button>
+  </form>
+  </dialog>
 <script src="script.js"></script>
 </body>
 </html>

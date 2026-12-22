@@ -19,6 +19,7 @@
     <a href="#collection" data-aller="Costumes">Costumes</a><a href="#collection" data-aller="Accessoires">Accessoires</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button id="btn-panier" aria-label="Voir mon panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg> <span id="nb-panier">0</span></button>
   <button id="favoris" aria-label="Voir mes favoris"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h14v18l-7-8-7 8z"/></svg> <span id="badge">0</span></button>
   <a class="wa icone" data-wa aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9c0 3 3 6 6 6"/></svg></a>
 </header>
@@ -99,6 +100,13 @@
   <h2>Mes favoris</h2>
   <div id="liste-favoris"></div>
   <form method="dialog"><button>Fermer</button></form>
+  </dialog>
+  <dialog id="panier">
+  <h2>Mon panier</h2>
+  <div id="liste-panier"></div>
+  <p><strong id="total"></strong></p>
+  <button class="bouton" id="valider">Commander le panier</button>
+  <form method="dialog"><button>Continuer mes achats</button></form>
   </dialog>
 <script src="script.js"></script>
 </body>

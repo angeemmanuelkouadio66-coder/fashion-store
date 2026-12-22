@@ -2,112 +2,74 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"s>
-<title>Fashion Store Boutique | Costumes et accessoires à Abidjan</title>
-<meta name="description" content="Fashion Store Boutique, Adjamé Black Market à Abidjan. Costumes, chemises et accessoires, commande sur WhatsApp.">
-<meta property="og:title" content="Fashion Store Boutique">
-<meta property="og:description" content="Costumes et accessoires à Abidjan, commande sur WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Store Boutique | Costumes à Abidjan</title>
+<meta name="description" content="Fashion Store Boutique, Adjamé Black Market à Abidjan. Costumes, chemises et accessoires.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="barre">
   <a href="#accueil" class="marque">FASHION STORE</a>
-  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">☰</button>
-  <nav id="nav">
-    <a href="#accueil">Accueil</a><a href="#collection">Boutique</a>
-    <a href="#collection" data-aller="Costumes">Costumes</a><a href="#collection" data-aller="Accessoires">Accessoires</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button id="btn-panier" aria-label="Voir mon panier"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg> <span id="nb-panier">0</span></button>
-  <button id="favoris" aria-label="Voir mes favoris"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h14v18l-7-8-7 8z"/></svg> <span id="badge">0</span></button>
-  <a class="wa icone" data-wa aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9c0 3 3 6 6 6"/></svg></a>
+  <button id="btn-panier" class="icone" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="nb-panier">0</b></button>
+  <button id="favoris" class="icone" aria-label="Favoris"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-8-7 8z"/></svg><b id="badge">0</b></button>
+  <a class="icone" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6zM9 9c0 3 3 6 6 6"/></svg></a>
+  <button id="menu" class="icone" aria-expanded="false" aria-label="Menu">☰</button>
+  <nav id="nav"><a href="#accueil">Accueil</a><a href="#collection">Boutique</a><a href="#collection" data-aller="Costumes">Costumes</a><a href="#collection" data-aller="Accessoires">Accessoires</a><a href="#contact">Contact</a></nav>
 </header>
-  <div class="defile">
-  <div class="piste">
-    <span>Bienvenue chez Fashion Store Boutique ✦ Costumes et accessoires ✦ Commandez sur WhatsApp ✦ Livraison à 1 500 FCFA ✦</span>
-    <span aria-hidden="true">Bienvenue chez Fashion Store Boutique ✦ Costumes et accessoires ✦ Commandez sur WhatsApp ✦ Livraison à 1 500 FCFA ✦</span>
-  </div>
-  </div>
-
+<div class="defile"><div class="piste">
+  <span>Bienvenue chez Fashion Store Boutique ✦ Costumes et accessoires ✦ Livraison à 1 500 FCFA ✦</span>
+  <span aria-hidden="true">Bienvenue chez Fashion Store Boutique ✦ Costumes et accessoires ✦ Livraison à 1 500 FCFA ✦</span>
+</div></div>
 
 <section id="accueil" class="accueil">
   <div>
     <h1>L’élégance se remarque avant le premier mot</h1>
-    <p>Costumes et accessoires choisis pour vos mariages, rendez-vous et grandes occasions.</p>
+    <p>Costumes et accessoires pour vos mariages, rendez-vous et grandes occasions.</p>
     <a class="bouton" href="#collection">Découvrir la collection</a>
   </div>
-  <figure id="vitrine" aria-hidden="true"><span>FS</span></figure>
+  <figure id="vitrine"></figure>
 </section>
-
-<section id="nouveautes" class="bloc" hidden>
-  <h2>Nos nouveautés</h2>
-  <div id="recents" class="grille"></div>
-</section>
-
+<section id="nouveautes" class="bloc" hidden><h2>Nos nouveautés</h2><div id="recents" class="grille"></div></section>
 <main id="collection" class="bloc">
   <h2>La boutique</h2>
-  <input id="recherche" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article">
-  <div id="filtres">
-    <button data-cat="Tous" aria-pressed="true">Tous</button><button data-cat="Costumes" aria-pressed="false">Costumes</button><button data-cat="Chemises" aria-pressed="false">Chemises</button><button data-cat="Accessoires" aria-pressed="false">Accessoires</button>
-  </div>
-  <p id="message" role="status">Chargement des articles…</p>
+  <input id="recherche" type="search" placeholder="Rechercher un article">
+  <div id="filtres"><button data-cat="Tous" aria-pressed="true">Tous</button><button data-cat="Costumes">Costumes</button><button data-cat="Chemises">Chemises</button><button data-cat="Accessoires">Accessoires</button></div>
+  <p id="message" role="status">Chargement…</p>
   <div id="grille" class="grille"></div>
 </main>
-
-<section class="sombre">
-  <div class="bloc">
-    <h2>Pourquoi choisir Fashion Store Boutique ?</h2>
-    <div class="atouts">
-      <p><strong>Une commande simple</strong>Choisissez un article, le message WhatsApp est déjà prêt.</p>
-      <p><strong>Un conseil avant l’achat</strong>Demandez la disponibilité et votre taille avant de commander.</p>
-      <p><strong>Livraison et expédition</strong>Livraison 1 500 FCFA, expédition 2 000 FCFA.</p>
-    </div>
-  </div>
-</section>
-
-<section class="bloc appel">
-  <h2>Une occasion à préparer ?</h2>
-  <p>Dites-nous ce que vous cherchez, votre taille et la date.</p>
-  <a class="bouton" data-wa>Parler à la boutique</a>
-</section>
-
+<section class="sombre"><div class="bloc">
+  <h2>Pourquoi nous choisir ?</h2>
+  <p>Ajoutez vos articles au panier et envoyez une seule commande sur WhatsApp.</p>
+  <p>Demandez la disponibilité et votre taille avant de payer.</p>
+  <p>Livraison 1 500 FCFA, expédition 2 000 FCFA.</p>
+</div></section>
 <footer id="contact">
   <p class="marque">FASHION STORE</p>
   <p>Adjamé Black Market, Abidjan<br><a href="tel:+2250585213369">05 85 21 33 69</a></p>
-  <p><a href="#collection">Boutique</a> · <a data-wa>WhatsApp</a> · <a href="https://www.facebook.com/people/Fashion-store-boutique/61550288114593/" target="_blank" rel="noopener">Facebook</a></p>
+  <p><a data-wa>WhatsApp</a> · <a href="https://www.facebook.com/people/Fashion-store-boutique/61550288114593/">Facebook</a></p>
 </footer>
 
-<dialog id="fiche" aria-labelledby="fiche-nom">
-  <button id="fermer">Fermer</button>
+<dialog id="fiche">
   <img id="fiche-image" alt="">
   <h2 id="fiche-nom"></h2>
   <p id="fiche-info"></p>
   <label id="bloc-taille">Taille <select id="fiche-taille"></select></label>
-  <a id="fiche-commande" class="bouton" target="_blank" rel="noopener">Ajouter au panier</a>
-</dialog>
-  <dialog id="client" aria-labelledby="client-titre">
-  <h2 id="client-titre">Vos coordonnées</h2>
-  <form id="client-form">
-    <input name="nom" placeholder="Votre nom" autocomplete="name" required>
-    <input name="tel" type="tel" placeholder="Numéro (appel ou message)" autocomplete="tel" pattern="[0-9+ ]{8,20}" required>
-    <input name="lieu" placeholder="Ville ou quartier" required>
-    <button class="bouton">Continuer sur WhatsApp</button>
-    <button type="button" id="client-annuler">Annuler</button>
-  </form>
-  </dialog>
-  <dialog id="mes-favoris">
-  <h2>Mes favoris</h2>
-  <div id="liste-favoris"></div>
+  <button id="fiche-commande" class="bouton">Ajouter au panier</button>
   <form method="dialog"><button>Fermer</button></form>
-  </dialog>
-  <dialog id="panier">
-  <h2>Mon panier</h2>
-  <div id="liste-panier"></div>
-  <p><strong id="total"></strong></p>
-  <button class="bouton" id="valider">Commander le panier</button>
-  <form method="dialog"><button>Continuer mes achats</button></form>
-  </dialog>
+</dialog>
+<dialog id="mes-favoris"><h2>Mes favoris</h2><div id="liste-favoris"></div><form method="dialog"><button>Fermer</button></form></dialog>
+<dialog id="panier"><h2>Mon panier</h2><div id="liste-panier"></div><p><strong id="total"></strong></p><button id="valider" class="bouton">Commander le panier</button><form method="dialog"><button>Continuer mes achats</button></form></dialog>
+<dialog id="client">
+  <h2>Vos coordonnées</h2>
+  <form id="client-form">
+    <input name="nom" placeholder="Votre nom" required>
+    <input name="tel" type="tel" placeholder="Votre numéro" pattern="[0-9+ ]{8,20}" required>
+    <input name="lieu" placeholder="Ville ou quartier" required>
+    <button class="bouton">Envoyer sur WhatsApp</button>
+  </form>
+  <form method="dialog"><button>Annuler</button></form>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>

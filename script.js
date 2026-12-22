@@ -29,9 +29,10 @@ function commander(message) {
   $("client").showModal();
 }
 function boutonCommande(a) {
-  const b = creer("button", "Commander sur WhatsApp", "bouton");
-  b.onclick = () => commander(texteCommande(a));
+  const b = creer("button", "Ajouter au panier", "bouton");
+  b.onclick = () => { ajouter(a); b.textContent = "Ajouté ✓"; };
   return b;
+}
 }
 function majFavoris() {
   if ($("badge")) $("badge").textContent = favs.length;

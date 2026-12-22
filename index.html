@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Costumes et accessoires à Adjamé Black Market, Abidjan. Commande sur WhatsApp.">
+  <title>Fashion Store Boutique, costumes à Abidjan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <a href="#" class="marque">Fashion Store Boutique</a>
+    <a href="https://wa.me/2250585213369" target="_blank" rel="noopener">WhatsApp</a>
+  </header>
+
+  <section class="accueil">
+    <h1>Costumes et accessoires pour vos grandes occasions</h1>
+    <p>Choisissez votre modèle et commandez sur WhatsApp.</p>
+    <a class="bouton" href="#collection">Voir la collection</a>
+  </section>
+
+  <main id="collection">
+    <h2>La collection</h2>
+    <input id="recherche" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article">
+    <nav id="filtres" aria-label="Catégories">
+      <button data-cat="Tous" aria-pressed="true">Tous</button>
+      <button data-cat="Costumes" aria-pressed="false">Costumes</button>
+      <button data-cat="Accessoires" aria-pressed="false">Accessoires</button>
+    </nav>
+    <p id="message" role="status">Chargement des articles…</p>
+    <div id="grille"></div>
+  </main>
+
+  <section class="bloc">
+    <h2>Comment commander</h2>
+    <ol>
+      <li>Touchez un article et choisissez votre taille.</li>
+      <li>Envoyez le message préparé sur WhatsApp.</li>
+      <li>La boutique confirme la disponibilité et la livraison.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p><strong>Fashion Store Boutique</strong></p>
+    <p>Adjamé Black Market, Abidjan</p>
+    <p><a href="tel:+2250585213369">05 85 21 33 69</a></p>
+    <p>Livraison : 1 500 FCFA. Expédition : 2 000 FCFA.</p>
+  </footer>
+
+  <dialog id="fiche">
+    <button id="fermer">Fermer</button>
+    <img id="fiche-image" alt="">
+    <h2 id="fiche-nom"></h2>
+    <p id="fiche-prix"></p>
+    <label id="bloc-taille">Taille <select id="fiche-taille"></select></label>
+    <a id="fiche-commande" class="bouton" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

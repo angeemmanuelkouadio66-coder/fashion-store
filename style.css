@@ -60,3 +60,10 @@ dialog .bouton{display:block;margin-top:12px}
  .atouts{grid-template-columns:repeat(3,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#client-form{display:grid;gap:10px}
+#client-form input,#client-annuler{font:inherit;padding:12px}
+button,a{-webkit-tap-highlight-color:transparent}
+button,.bouton{position:relative;overflow:hidden;cursor:pointer;transition:transform .15s,background-color .2s}
+button:active,.bouton:active{transform:scale(.95)}
+.onde{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.35;pointer-events:none;animation:onde .5s ease-out forwards}
+@keyframes onde{to{transform:scale(14);opacity:0}}

@@ -7,12 +7,13 @@
   <title>Administration, Fashion Store Boutique</title>
   <link rel="stylesheet" href="style.css">
   <style>
+    main { max-width: 520px; margin: auto; padding: 24px 16px; }
+    h1 { font-size: 2rem; margin-bottom: 16px; }
     form { display: grid; gap: 10px; margin-bottom: 24px; }
     input, select, button { font: inherit; padding: 10px; width: 100%; }
-    li { background: #fff; padding: 10px; margin-bottom: 8px; list-style: none; }
     ul { padding: 0; }
+    li { background: #fff; padding: 10px; margin-bottom: 8px; list-style: none; }
     li button { width: auto; margin: 6px 6px 0 0; }
-    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -29,7 +30,11 @@
     <section id="espace" hidden>
       <form id="ajout">
         <input name="name" placeholder="Nom de l'article" required>
-        <select name="category"><option>Costumes</option><option>Accessoires</option></select>
+        <select name="category">
+          <option>Costumes</option>
+          <option>Chemises</option>
+          <option>Accessoires</option>
+        </select>
         <input name="price" type="number" min="0" placeholder="Prix en FCFA">
         <input name="sizes" placeholder="Tailles (ex : 48, 50, 52)">
         <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>

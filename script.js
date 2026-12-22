@@ -66,7 +66,7 @@ function afficher() {
 }
 function filtrer(cat) {
   categorie = cat;
-  document.querySelectorAll("#filtres button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+    document.querySelectorAll(".coeur").forEach(b => b.classList.toggle("actif", favs.includes(Number(b.dataset.id))));
   afficher();
 }
 function ouvrir(a) {

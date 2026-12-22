@@ -144,3 +144,51 @@ document.addEventListener("pointerdown", e => {
   bouton.append(onde);
   setTimeout(() => onde.remove(), 500);
 });
+// Favoris, gardés sur le téléphone du visiteur
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem("favoris")) || []; } catch (e) {}
+
+function majFavoris() {
+  $("badge").textContent = favs.length;
+  try { localStorage.setItem("favoris", JSON.stringify(favs)); } catch (e) {}
+  document.querySelectorAll(".coeur").forEach(b => {
+    const actif = favs.includes(Number(b.dataset.id));
+    b.textContent = actif ? "♥" : "♡";
+    b.setAttribute("aria-pressed", actif);
+  });
+}
+
+function basculer(id) {
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  majFavoris();
+}
+
+// Ajoute un cœur sur chaque carte
+const carteSansCoeur = carte;
+carte = a => {
+  const c = carteSansCoeur(a);
+  const coeur = creer("button", favs.includes(a.id) ? "♥" : "♡", "coeur");
+  coeur.dataset.id = a.id;
+  coeur.setAttribute("aria-label", "Favori : " + a.name);
+  coeur.onclick = () => basculer(a.id);
+  c.querySelector(".photo").append(coeur);
+  return c;
+};
+
+function montrerFavoris() {
+  const liste = articles.filter(a => favs.includes(a.id));
+  $("liste-favoris").replaceChildren(...liste.map(a => {
+    const ligne = creer("div");
+    const lien = creer("a", "Commander", "bouton");
+    lien.href = commande(a);
+    lien.target = "_blank";
+    const retirer = creer("button", "Retirer");
+    retirer.onclick = () => { basculer(a.id); montrerFavoris(); };
+    ligne.append(creer("strong", a.name), creer("span", prixTexte(a)), lien, retirer);
+    return ligne;
+  }));
+  if (!liste.length) $("liste-favoris").textContent = "Aucun favori pour le moment. Touchez un cœur pour en ajouter.";
+}
+
+$("favoris").onclick = () => { montrerFavoris(); $("mes-favoris").showModal(); };
+majFavoris();

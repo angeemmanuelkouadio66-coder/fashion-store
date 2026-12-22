@@ -45,7 +45,7 @@ function basculer(id) {
 function carte(a) {
   const c = creer("article", "", "carte");
   const photo = creer("div", "", "photo");
-  const coeur = creer("button", favs.includes(a.id) ? "♥" : "♡", "coeur");
+    const coeur = creer("button", "", favs.includes(a.id) ? "coeur actif" : "coeur");
   coeur.dataset.id = a.id;
   coeur.setAttribute("aria-label", "Favori : " + a.name);
   coeur.onclick = () => basculer(a.id);

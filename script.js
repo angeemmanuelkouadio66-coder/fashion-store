@@ -109,3 +109,38 @@ async function charger() {
 }
 
 charger();
+// Formulaire avant l'envoi de la commande
+let messageCommande = "";
+
+document.addEventListener("click", e => {
+  const lien = e.target.closest("a[href^='https://wa.me']");
+  if (!lien) return;
+  const texte = new URL(lien.href).searchParams.get("text") || "";
+  if (!texte.startsWith("Bonjour, je souhaite commander")) return;
+  e.preventDefault();
+  messageCommande = texte;
+  $("fiche").close();
+  $("client").showModal();
+});
+
+$("client-annuler").onclick = () => $("client").close();
+
+$("client-form").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  const infos = `\n\nNom : ${f.nom.value.trim()}\nNuméro : ${f.tel.value.trim()}\nVille / quartier : ${f.lieu.value.trim()}`;
+  $("client").close();
+  window.open(lienWa(messageCommande + infos), "_blank", "noopener");
+};
+
+// Animation en onde au toucher d'un bouton
+document.addEventListener("pointerdown", e => {
+  const bouton = e.target.closest("button, .bouton");
+  if (!bouton) return;
+  const zone = bouton.getBoundingClientRect();
+  const onde = creer("span", "", "onde");
+  onde.style.left = e.clientX - zone.left + "px";
+  onde.style.top = e.clientY - zone.top + "px";
+  bouton.append(onde);
+  setTimeout(() => onde.remove(), 500);
+});

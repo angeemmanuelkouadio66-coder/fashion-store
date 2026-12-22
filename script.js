@@ -151,3 +151,70 @@ async function charger() {
 }
 majFavoris();
 charger();
+// Panier, gardé sur le téléphone du visiteur
+let panier = [];
+try { panier = JSON.parse(localStorage.getItem("panier")) || []; } catch (e) {}
+
+const tailles = a => (a.sizes || "").split(",").map(t => t.trim()).filter(Boolean);
+const lignes = () => panier.map(l => ({ ...l, a: articles.find(a => a.id === l.id) })).filter(l => l.a);
+
+function sauver() {
+  try { localStorage.setItem("panier", JSON.stringify(panier)); } catch (e) {}
+  $("nb-panier").textContent = panier.reduce((n, l) => n + l.qte, 0);
+}
+
+function ajouter(a, n = 1) {
+  const ligne = panier.find(l => l.id === a.id);
+  if (ligne) ligne.qte += n;
+  else panier.push({ id: a.id, qte: 1, taille: tailles(a)[0] || "" });
+  panier = panier.filter(l => l.qte > 0);
+  sauver();
+}
+
+function totalTexte() {
+  const l = lignes();
+  const somme = l.reduce((s, x) => s + (x.a.price || 0) * x.qte, 0);
+  const inconnu = l.some(x => x.a.price === null) ? " + articles au prix à confirmer" : "";
+  return `Total hors livraison : ${somme.toLocaleString("fr-FR")} FCFA${inconnu}`;
+}
+
+function montrerPanier() {
+  $("liste-panier").replaceChildren(...lignes().map(l => {
+    const div = creer("div", "", "ligne");
+    const moins = creer("button", "−");
+    const plus = creer("button", "+");
+    moins.onclick = () => { ajouter(l.a, -1); montrerPanier(); };
+    plus.onclick = () => { ajouter(l.a); montrerPanier(); };
+    div.append(creer("strong", `${l.a.name} : ${prixTexte(l.a)}`), moins, creer("span", l.qte), plus);
+    if (tailles(l.a).length) {
+      const choix = creer("select");
+      choix.append(...tailles(l.a).map(t => new Option("Taille " + t, t)));
+      choix.value = l.taille;
+      choix.onchange = () => { panier.find(x => x.id === l.id).taille = choix.value; sauver(); };
+      div.append(choix);
+    }
+    return div;
+  }));
+  const vide = !lignes().length;
+  $("total").textContent = vide ? "Votre panier est vide." : totalTexte();
+  $("valider").hidden = vide;
+  if (!$("panier").open) $("panier").showModal();
+}
+
+// Bouton « Ajouter au panier » sur chaque article
+const carteSansPanier = carte;
+carte = a => {
+  const c = carteSansPanier(a);
+  const b = creer("button", "Ajouter au panier", "ajout");
+  b.onclick = () => { ajouter(a); b.textContent = "Ajouté ✓"; };
+  c.querySelector(".corps").append(b);
+  return c;
+};
+
+$("btn-panier").onclick = montrerPanier;
+$("valider").onclick = () => {
+  const detail = lignes().map(l => `- ${l.qte} x ${l.a.name}${l.taille ? " (taille " + l.taille + ")" : ""} : ${prixTexte(l.a)}`).join("\n");
+  $("panier").close();
+  commander(`Bonjour, je souhaite commander :\n${detail}\n${totalTexte()}`);
+};
+sauver();
